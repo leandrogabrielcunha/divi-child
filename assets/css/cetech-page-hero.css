@@ -177,7 +177,7 @@ body.cetech-has-page-hero #main-content .et_pb_post_title {
 /* ---------- Responsivo ---------- */
 @media (max-width: 1023px) {
 	.cetech-page-hero {
-		margin-top: -68px;
+		margin-top: -92px;
 		min-height: max(38vh, 300px);
 	}
 
