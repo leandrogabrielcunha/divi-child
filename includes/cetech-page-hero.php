@@ -33,32 +33,14 @@ add_action( 'add_meta_boxes_page', 'cetech_page_hero_add_meta_box' );
 function cetech_page_hero_meta_box_render( $post ) {
 	wp_nonce_field( 'cetech_page_hero_fields', 'cetech_page_hero_fields_nonce' );
 
-	$enabled     = get_post_meta( $post->ID, '_cetech_page_hero_enabled', true );
 	$subtitle    = get_post_meta( $post->ID, '_cetech_page_hero_subtitle', true );
 	$btn_text    = get_post_meta( $post->ID, '_cetech_page_hero_btn_text', true );
 	$btn_link    = get_post_meta( $post->ID, '_cetech_page_hero_btn_link', true );
 	$bg_image_id = absint( get_post_meta( $post->ID, '_cetech_page_hero_bg_image', true ) );
-
-	if ( '' === $enabled ) {
-		$enabled = '1';
-	}
 	?>
 	<div class="cetech-page-hero-admin">
+		<p class="description" style="margin:0 0 12px;"><?php esc_html_e( 'O Hero padrão CeTech é aplicado automaticamente em todas as páginas internas (exceto a página inicial).', 'Divi' ); ?></p>
 		<table class="form-table" role="presentation">
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Exibir Hero interno', 'Divi' ); ?></th>
-				<td>
-					<label for="cetech-page-hero-enabled-1" style="margin-right:12px;">
-						<input type="radio" name="_cetech_page_hero_enabled" id="cetech-page-hero-enabled-1" value="1" <?php checked( '1', $enabled ); ?> />
-						<?php esc_html_e( 'Ativo', 'Divi' ); ?>
-					</label>
-					<label for="cetech-page-hero-enabled-0">
-						<input type="radio" name="_cetech_page_hero_enabled" id="cetech-page-hero-enabled-0" value="0" <?php checked( '0', $enabled ); ?> />
-						<?php esc_html_e( 'Inativo', 'Divi' ); ?>
-					</label>
-					<p class="description"><?php esc_html_e( 'Quando ativo, exibe o Hero padrão CeTech no topo desta página interna (não afeta a Home).', 'Divi' ); ?></p>
-				</td>
-			</tr>
 			<tr>
 				<th scope="row">
 					<label><?php esc_html_e( 'Imagem de fundo', 'Divi' ); ?></label>
@@ -136,9 +118,6 @@ function cetech_page_hero_meta_box_save( $post_id ) {
 	if ( ! current_user_can( 'edit_post', $post_id ) ) {
 		return;
 	}
-
-	$enabled = '1' === ( isset( $_POST['_cetech_page_hero_enabled'] ) ? (string) $_POST['_cetech_page_hero_enabled'] : '0' ) ? '1' : '0';
-	update_post_meta( $post_id, '_cetech_page_hero_enabled', $enabled );
 
 	$subtitle = sanitize_textarea_field( isset( $_POST['_cetech_page_hero_subtitle'] ) ? wp_unslash( $_POST['_cetech_page_hero_subtitle'] ) : '' );
 	$subtitle = trim( $subtitle );
@@ -237,14 +216,8 @@ function cetech_page_hero_should_render() {
 		return false;
 	}
 
-	$enabled = get_post_meta( $page_id, '_cetech_page_hero_enabled', true );
-
-	// Padrão: ativo em todas as páginas internas (pode ser desativado no metabox).
-	if ( '' === $enabled || false === $enabled ) {
-		return true;
-	}
-
-	return '1' === (string) $enabled;
+	// Global: ativo em todas as páginas internas (exceto página inicial).
+	return true;
 }
 
 /**
