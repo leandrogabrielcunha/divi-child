@@ -104,6 +104,11 @@ require_once get_stylesheet_directory() . '/includes/cetech-page-hero.php';
 require_once get_stylesheet_directory() . '/includes/cetech-planos.php';
 
 /*================================================
+#CE Tech - Artigos (shortcode + importador)
+================================================*/
+require_once get_stylesheet_directory() . '/includes/cetech-artigos.php';
+
+/*================================================
 #CE Tech - WhatsApp (botão flutuante + leads)
 ================================================*/
 require_once get_stylesheet_directory() . '/includes/cetech-whatsapp.php';

@@ -19,16 +19,20 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 1. Metabox (admin)
  * ------------------------------------------------------------ */
 function cetech_page_hero_add_meta_box() {
-	add_meta_box(
-		'cetech_page_hero_fields',
-		__( 'Hero da Página Interna (CeTech)', 'Divi' ),
-		'cetech_page_hero_meta_box_render',
-		'page',
-		'normal',
-		'high'
-	);
+	$screens = array( 'page', 'post' );
+
+	foreach ( $screens as $screen ) {
+		add_meta_box(
+			'cetech_page_hero_fields',
+			__( 'Hero da Página Interna (CeTech)', 'Divi' ),
+			'cetech_page_hero_meta_box_render',
+			$screen,
+			'normal',
+			'high'
+		);
+	}
 }
-add_action( 'add_meta_boxes_page', 'cetech_page_hero_add_meta_box' );
+add_action( 'add_meta_boxes', 'cetech_page_hero_add_meta_box' );
 
 function cetech_page_hero_meta_box_render( $post ) {
 	wp_nonce_field( 'cetech_page_hero_fields', 'cetech_page_hero_fields_nonce' );
@@ -119,6 +123,11 @@ function cetech_page_hero_meta_box_save( $post_id ) {
 		return;
 	}
 
+	$post_type = get_post_type( $post_id );
+	if ( ! in_array( $post_type, array( 'page', 'post' ), true ) ) {
+		return;
+	}
+
 	$subtitle = sanitize_textarea_field( isset( $_POST['_cetech_page_hero_subtitle'] ) ? wp_unslash( $_POST['_cetech_page_hero_subtitle'] ) : '' );
 	$subtitle = trim( $subtitle );
 
@@ -153,7 +162,7 @@ function cetech_page_hero_meta_box_save( $post_id ) {
 		update_post_meta( $post_id, '_cetech_page_hero_bg_image', $bg_image_id );
 	}
 }
-add_action( 'save_post_page', 'cetech_page_hero_meta_box_save' );
+add_action( 'save_post', 'cetech_page_hero_meta_box_save' );
 
 /* ------------------------------------------------------------
  * 3. Assets do admin (mídia)
@@ -161,7 +170,7 @@ add_action( 'save_post_page', 'cetech_page_hero_meta_box_save' );
 function cetech_page_hero_admin_enqueue( $hook_suffix ) {
 	$screen = get_current_screen();
 
-	if ( ! $screen || 'page' !== $screen->post_type ) {
+	if ( ! $screen || ! in_array( $screen->post_type, array( 'page', 'post' ), true ) ) {
 		return;
 	}
 
@@ -206,17 +215,21 @@ add_action( 'wp_enqueue_scripts', 'cetech_page_hero_enqueue_assets' );
  * 5. Condição de renderização
  * ------------------------------------------------------------ */
 function cetech_page_hero_should_render() {
-	if ( is_admin() || is_front_page() || ! is_singular( 'page' ) ) {
+	if ( is_admin() || is_front_page() ) {
 		return false;
 	}
 
-	$page_id = get_queried_object_id();
-
-	if ( ! $page_id ) {
+	if ( ! is_singular( 'page' ) && ! is_singular( 'post' ) ) {
 		return false;
 	}
 
-	// Global: ativo em todas as páginas internas (exceto página inicial).
+	$object_id = get_queried_object_id();
+
+	if ( ! $object_id ) {
+		return false;
+	}
+
+	// Global: ativo em páginas internas e artigos (exceto página inicial).
 	return true;
 }
 
