@@ -54,28 +54,6 @@ function cetech_cliente_url() {
 	return apply_filters( 'cetech_cliente_url', 'https://cetech.sgp.net.br/centralweb/login' );
 }
 
-/**
- * URL da pagina de perfil do usuario.
- *
- * @return string
- */
-function cetech_perfil_url() {
-	$page = get_page_by_path( 'perfil' );
-
-	if ( ! $page || 'publish' !== $page->post_status ) {
-		$pages = get_pages(
-			array(
-				'meta_key'   => '_wp_page_template',
-				'meta_value' => 'page-perfil.php',
-				'number'     => 1,
-			)
-		);
-		$page = ! empty( $pages ) ? $pages[0] : null;
-	}
-
-	return ( $page && 'publish' === $page->post_status ) ? get_permalink( $page->ID ) : home_url( '/' );
-}
-
 /* ------------------------------------------------------------
  * 4. Renderizacao do header
  * ------------------------------------------------------------ */
@@ -102,8 +80,7 @@ add_action( 'et_before_main_content', 'cetech_render_header', 1 );
  * @return string
  */
 function cetech_header_markup() {
-	$home   = home_url( '/' );
-	$perfil = cetech_perfil_url();
+	$home = home_url( '/' );
 
 	$logo = 'https://cetech.net.br/wp-content/uploads/2025/07/0ed00f6e-440c-4b1f-88b5-117e555dd9d0-Photoroom.png';
 
@@ -113,14 +90,6 @@ function cetech_header_markup() {
 		if ( $custom_logo_url && false === strpos( $custom_logo_url, '01-Logo-Horizontal-Principal-2' ) ) {
 			$logo = $custom_logo_url;
 		}
-	}
-
-	if ( is_user_logged_in() ) {
-		$user       = wp_get_current_user();
-		$first_name = trim( (string) $user->first_name ) !== '' ? $user->first_name : $user->display_name;
-		$label      = sprintf( 'Olá, %s', $first_name );
-	} else {
-		$label = '';
 	}
 
 	ob_start();
@@ -138,32 +107,11 @@ function cetech_header_markup() {
 
 				<div class="cetech-header__mobile-actions">
 					<a class="cetech-header__btn cetech-header__btn--cliente" href="<?php echo esc_url( cetech_cliente_url() ); ?>" target="_blank" rel="noopener noreferrer">Área do Cliente</a>
-					<?php if ( is_user_logged_in() ) : ?>
-						<div class="cetech-header__mobile-user">
-							<span class="cetech-header__mobile-user-name"><?php echo esc_html( $label ); ?></span>
-							<a class="cetech-header__mobile-user-link" href="<?php echo esc_url( wp_logout_url( $home ) ); ?>">Sair</a>
-						</div>
-					<?php endif; ?>
 				</div>
 			</nav>
 
 			<div class="cetech-header__end">
 				<a class="cetech-header__btn cetech-header__btn--cliente" href="<?php echo esc_url( cetech_cliente_url() ); ?>" target="_blank" rel="noopener noreferrer">Área do Cliente</a>
-				<?php if ( is_user_logged_in() ) : ?>
-					<div class="cetech-header__user-wrap">
-						<button class="cetech-header__user" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Menu do usuário">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg>
-						</button>
-						<div class="cetech-header__user-menu" role="menu">
-							<span class="cetech-header__user-name"><?php echo esc_html( $label ); ?></span>
-							<a href="<?php echo esc_url( $perfil ); ?>" role="menuitem">Minha Conta</a>
-							<a href="<?php echo esc_url( wp_logout_url( $home ) ); ?>" role="menuitem">
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>
-								Sair
-							</a>
-						</div>
-					</div>
-				<?php endif; ?>
 				<button class="cetech-header__burger" type="button" aria-expanded="false" aria-controls="cetech-header-menu" aria-label="Abrir menu">
 					<span class="cetech-header__burger-line"></span>
 					<span class="cetech-header__burger-line"></span>
