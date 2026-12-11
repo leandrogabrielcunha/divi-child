@@ -46,11 +46,12 @@
 
 	/* ---------- Troca automática (carrossel) ---------- */
 	var timer = null;
-	var interval = 5000;
+	var interval = 6000;
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function startAutoplay() {
 		stopAutoplay();
-		if (slides.length < 2) {
+		if (slides.length < 2 || reduceMotion) {
 			return;
 		}
 		timer = setInterval(function () {
@@ -65,26 +66,18 @@
 		}
 	}
 
-	startAutoplay();
-
 	hero.addEventListener('mouseenter', stopAutoplay);
 	hero.addEventListener('mouseleave', startAutoplay);
 	hero.addEventListener('focusin', stopAutoplay);
 	hero.addEventListener('focusout', startAutoplay);
 
-	/* ---------- Rotação suave do anel decorativo ---------- */
-	var ring = hero.querySelector('.cetech-hero__orbit-ring--2');
-	if (!ring || typeof window.requestAnimationFrame === 'undefined') {
-		return;
-	}
+	document.addEventListener('visibilitychange', function () {
+		if (document.hidden) {
+			stopAutoplay();
+		} else {
+			startAutoplay();
+		}
+	});
 
-	var angle = 0;
-
-	function tick() {
-		angle = (angle + 0.04) % 360;
-		ring.style.transform = 'rotate(' + angle + 'deg)';
-		window.requestAnimationFrame(tick);
-	}
-
-	window.requestAnimationFrame(tick);
+	startAutoplay();
 })();

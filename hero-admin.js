@@ -12,6 +12,7 @@
 		}
 
 		var frame = null;
+		var previewStyle = field.getAttribute('data-preview-style') || 'max-width:240px;height:auto;border-radius:50%;display:block;';
 
 		addBtn.addEventListener('click', function (event) {
 			event.preventDefault();
@@ -30,12 +31,18 @@
 
 			frame.on('select', function () {
 				var attachment = frame.state().get('selection').first().toJSON();
+				var imageUrl = attachment.url;
+
+				if (attachment.sizes && attachment.sizes.large) {
+					imageUrl = attachment.sizes.large.url;
+				} else if (attachment.sizes && attachment.sizes.medium) {
+					imageUrl = attachment.sizes.medium.url;
+				}
+
 				input.value = attachment.id;
 
 				if (preview) {
-					preview.innerHTML = attachment.sizes && attachment.sizes.medium
-						? '<img src="' + attachment.sizes.medium.url + '" alt="" style="max-width:240px;height:auto;border-radius:50%;display:block;">'
-						: '<img src="' + attachment.url + '" alt="" style="max-width:240px;height:auto;border-radius:50%;display:block;">';
+					preview.innerHTML = '<img src="' + imageUrl + '" alt="" style="' + previewStyle + '">';
 				}
 
 				removeBtn.style.display = '';

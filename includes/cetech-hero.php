@@ -141,15 +141,16 @@ add_action( 'add_meta_boxes', 'cetech_hero_add_meta_box' );
 function cetech_hero_meta_box_render( $post ) {
 	wp_nonce_field( 'cetech_hero_fields', 'cetech_hero_fields_nonce' );
 
-	$subtitle       = get_post_meta( $post->ID, '_cetech_hero_subtitle', true );
-	$badge          = get_post_meta( $post->ID, '_cetech_hero_badge', true );
-	$btn_primary    = get_post_meta( $post->ID, '_cetech_hero_btn_primary_text', true );
-	$btn_primary_l  = get_post_meta( $post->ID, '_cetech_hero_btn_primary_link', true );
-	$btn_secondary  = get_post_meta( $post->ID, '_cetech_hero_btn_secondary_text', true );
+	$subtitle        = get_post_meta( $post->ID, '_cetech_hero_subtitle', true );
+	$badge           = get_post_meta( $post->ID, '_cetech_hero_badge', true );
+	$btn_primary     = get_post_meta( $post->ID, '_cetech_hero_btn_primary_text', true );
+	$btn_primary_l   = get_post_meta( $post->ID, '_cetech_hero_btn_primary_link', true );
+	$btn_secondary   = get_post_meta( $post->ID, '_cetech_hero_btn_secondary_text', true );
 	$btn_secondary_l = get_post_meta( $post->ID, '_cetech_hero_btn_secondary_link', true );
-	$image_id       = absint( get_post_meta( $post->ID, '_cetech_hero_image', true ) );
-	$active         = get_post_meta( $post->ID, '_cetech_hero_active', true );
-	$order          = absint( get_post_field( 'menu_order', $post->ID ) );
+	$image_id        = absint( get_post_meta( $post->ID, '_cetech_hero_image', true ) );
+	$bg_image_id     = absint( get_post_meta( $post->ID, '_cetech_hero_bg_image', true ) );
+	$active          = get_post_meta( $post->ID, '_cetech_hero_active', true );
+	$order           = absint( get_post_field( 'menu_order', $post->ID ) );
 
 	if ( '' === $active ) {
 		$active = '1';
@@ -209,11 +210,29 @@ function cetech_hero_meta_box_render( $post ) {
 			</tr>
 			<tr>
 				<th scope="row">
-					<label for="cetech-hero-image"><?php esc_html_e( 'Imagem / Ilustração do Hero', 'Divi' ); ?></label>
+					<label><?php esc_html_e( 'Imagem de fundo do banner', 'Divi' ); ?></label>
+				</th>
+				<td>
+					<?php
+					cetech_hero_render_image_field(
+						'_cetech_hero_bg_image',
+						$bg_image_id,
+						array(
+							'preview_style' => 'max-width:360px;height:auto;border-radius:8px;display:block;',
+							'size'          => 'large',
+						)
+					);
+					?>
+					<p class="description"><?php esc_html_e( 'Imagem exibida como fundo do banner (tela cheia). Recomendado: 1920×1080 px ou maior, formato JPG/WEBP.', 'Divi' ); ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label><?php esc_html_e( 'Imagem / Ilustração (legado)', 'Divi' ); ?></label>
 				</th>
 				<td>
 					<?php cetech_hero_render_image_field( '_cetech_hero_image', $image_id ); ?>
-					<p class="description"><?php esc_html_e( 'Opcional. Se vazio, é exibida a ilustração padrão (círculo CeTech com conexões).', 'Divi' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Campo preservado para compatibilidade. O layout atual utiliza a "Imagem de fundo do banner".', 'Divi' ); ?></p>
 				</td>
 			</tr>
 			<tr>
@@ -244,13 +263,24 @@ function cetech_hero_meta_box_render( $post ) {
 	<?php
 }
 
-function cetech_hero_render_image_field( $meta_key, $image_id ) {
-	$preview = '';
+function cetech_hero_render_image_field( $meta_key, $image_id, $args = array() ) {
+	$defaults = array(
+		'preview_style' => 'max-width:240px;height:auto;border-radius:50%;display:block;',
+		'size'          => 'medium',
+	);
+	$args     = wp_parse_args( $args, $defaults );
+	$preview  = '';
+
 	if ( $image_id ) {
-		$preview = wp_get_attachment_image( $image_id, 'medium', false, array( 'style' => 'max-width:240px;height:auto;border-radius:50%;display:block;' ) );
+		$preview = wp_get_attachment_image(
+			$image_id,
+			$args['size'],
+			false,
+			array( 'style' => $args['preview_style'] )
+		);
 	}
 	?>
-	<div class="cetech-hero-image-field" data-field="cetech-hero-image">
+	<div class="cetech-hero-image-field" data-field="<?php echo esc_attr( $meta_key ); ?>" data-preview-style="<?php echo esc_attr( $args['preview_style'] ); ?>">
 		<input type="hidden" name="<?php echo esc_attr( $meta_key ); ?>" value="<?php echo esc_attr( (string) $image_id ); ?>" />
 		<div class="cetech-hero-image-field__preview"><?php echo $preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image escapa. ?></div>
 		<p>
@@ -306,6 +336,14 @@ function cetech_hero_meta_box_save( $post_id ) {
 		delete_post_meta( $post_id, '_cetech_hero_image' );
 	} else {
 		update_post_meta( $post_id, '_cetech_hero_image', $image_id );
+	}
+
+	$bg_image_id = isset( $_POST['_cetech_hero_bg_image'] ) ? absint( $_POST['_cetech_hero_bg_image'] ) : 0;
+
+	if ( 0 === $bg_image_id ) {
+		delete_post_meta( $post_id, '_cetech_hero_bg_image' );
+	} else {
+		update_post_meta( $post_id, '_cetech_hero_bg_image', $bg_image_id );
 	}
 
 	$active = '1' === ( isset( $_POST['_cetech_hero_active'] ) ? (string) $_POST['_cetech_hero_active'] : '' ) ? '1' : '0';
@@ -435,6 +473,30 @@ function cetech_hero_get_items() {
 	return $query->posts;
 }
 
+/**
+ * Preload da imagem de fundo do primeiro banner ativo (LCP).
+ */
+function cetech_hero_preload_first_bg() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	$heroes = cetech_hero_get_items();
+
+	if ( empty( $heroes ) ) {
+		return;
+	}
+
+	$first = cetech_hero_prepare( $heroes[0] );
+
+	if ( empty( $first['bg_image_url'] ) ) {
+		return;
+	}
+
+	echo '<link rel="preload" as="image" href="' . esc_url( $first['bg_image_url'] ) . '" fetchpriority="high" />' . "\n";
+}
+add_action( 'wp_head', 'cetech_hero_preload_first_bg', 2 );
+
 /* ------------------------------------------------------------
  * 8. Renderização da seção Hero (só na home)
  * ------------------------------------------------------------ */
@@ -451,12 +513,21 @@ function cetech_hero_render() {
 
 	ob_start();
 	?>
-	<section class="cetech-hero" id="cetech-hero" role="region" aria-label="Destaque do início">
+	<section class="cetech-hero" id="cetech-hero" role="region" aria-label="Destaque do início" aria-roledescription="carrossel">
 		<?php foreach ( $heroes as $index => $hero ) : ?>
-			<?php $hero = cetech_hero_prepare( $hero ); ?>
-			<div class="cetech-hero__slide<?php echo 0 === $index ? ' is-active' : ''; ?>" data-hero-index="<?php echo esc_attr( (string) $index ); ?>">
-				<div class="cetech-hero__container">
-					<div class="cetech-hero__text">
+			<?php
+			$hero        = cetech_hero_prepare( $hero );
+			$slide_style = '';
+
+			if ( $hero['bg_image_url'] ) {
+				$slide_style = ' style="--cetech-hero-bg-image: url(\'' . esc_url( $hero['bg_image_url'] ) . '\');"';
+			}
+			?>
+			<div class="cetech-hero__slide<?php echo 0 === $index ? ' is-active' : ''; ?>" data-hero-index="<?php echo esc_attr( (string) $index ); ?>"<?php echo $slide_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Valor montado com esc_url. ?> aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( 'Destaque %1$d de %2$d', $index + 1, count( $heroes ) ) ); ?>">
+				<div class="cetech-hero__bg" aria-hidden="true"></div>
+				<div class="cetech-hero__overlay" aria-hidden="true"></div>
+				<div class="cetech-hero__content">
+					<div class="cetech-hero__content-inner">
 						<?php if ( $hero['badge'] ) : ?>
 							<span class="cetech-hero__badge">
 								<span class="cetech-hero__badge-dot" aria-hidden="true"></span>
@@ -472,34 +543,21 @@ function cetech_hero_render() {
 							<p class="cetech-hero__subtitle"><?php echo esc_html( $hero['subtitle'] ); ?></p>
 						<?php endif; ?>
 
-						<div class="cetech-hero__actions">
-							<?php if ( $hero['btn_primary_text'] ) : ?>
-								<a class="cetech-hero__btn cetech-hero__btn--primary" href="<?php echo esc_url( $hero['btn_primary_link'] ); ?>">
-									<?php echo esc_html( $hero['btn_primary_text'] ); ?>
-								</a>
-							<?php endif; ?>
+						<?php if ( $hero['btn_primary_text'] || $hero['btn_secondary_text'] ) : ?>
+							<div class="cetech-hero__actions">
+								<?php if ( $hero['btn_primary_text'] ) : ?>
+									<a class="cetech-hero__btn cetech-hero__btn--primary" href="<?php echo esc_url( $hero['btn_primary_link'] ); ?>">
+										<?php echo esc_html( $hero['btn_primary_text'] ); ?>
+									</a>
+								<?php endif; ?>
 
-							<?php if ( $hero['btn_secondary_text'] ) : ?>
-								<a class="cetech-hero__btn cetech-hero__btn--secondary" href="<?php echo esc_url( $hero['btn_secondary_link'] ); ?>" target="_blank" rel="noopener noreferrer">
-									<?php echo esc_html( $hero['btn_secondary_text'] ); ?>
-								</a>
-							<?php endif; ?>
-						</div>
-					</div>
-
-					<div class="cetech-hero__visual">
-						<?php
-						if ( $hero['image_id'] ) {
-							echo wp_get_attachment_image(
-								$hero['image_id'],
-								'large',
-								false,
-								array( 'class' => 'cetech-hero__image', 'alt' => $hero['raw_title'] )
-							);
-						} else {
-							cetech_hero_render_illustration();
-						}
-						?>
+								<?php if ( $hero['btn_secondary_text'] ) : ?>
+									<a class="cetech-hero__btn cetech-hero__btn--secondary" href="<?php echo esc_url( $hero['btn_secondary_link'] ); ?>" target="_blank" rel="noopener noreferrer">
+										<?php echo esc_html( $hero['btn_secondary_text'] ); ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>
@@ -539,16 +597,29 @@ function cetech_hero_prepare( $post ) {
 	$title = str_replace( array( "\r\n", "\r", "\n" ), '#', $title );
 	$title = str_replace( '#', '<br>', $title );
 
+	$bg_image_id  = absint( get_post_meta( $post->ID, '_cetech_hero_bg_image', true ) );
+	$bg_image_url = '';
+
+	if ( $bg_image_id ) {
+		$bg_image_url = wp_get_attachment_image_url( $bg_image_id, '2048x2048' );
+
+		if ( ! $bg_image_url ) {
+			$bg_image_url = wp_get_attachment_image_url( $bg_image_id, 'full' );
+		}
+	}
+
 	return array(
-		'title'            => $title,
-		'raw_title'        => wp_strip_all_tags( get_the_title( $post ) ),
-		'badge'            => get_post_meta( $post->ID, '_cetech_hero_badge', true ),
-		'subtitle'         => get_post_meta( $post->ID, '_cetech_hero_subtitle', true ),
-		'btn_primary_text' => get_post_meta( $post->ID, '_cetech_hero_btn_primary_text', true ),
-		'btn_primary_link' => get_post_meta( $post->ID, '_cetech_hero_btn_primary_link', true ),
+		'title'              => $title,
+		'raw_title'          => wp_strip_all_tags( get_the_title( $post ) ),
+		'badge'              => get_post_meta( $post->ID, '_cetech_hero_badge', true ),
+		'subtitle'           => get_post_meta( $post->ID, '_cetech_hero_subtitle', true ),
+		'btn_primary_text'   => get_post_meta( $post->ID, '_cetech_hero_btn_primary_text', true ),
+		'btn_primary_link'   => get_post_meta( $post->ID, '_cetech_hero_btn_primary_link', true ),
 		'btn_secondary_text' => get_post_meta( $post->ID, '_cetech_hero_btn_secondary_text', true ),
 		'btn_secondary_link' => get_post_meta( $post->ID, '_cetech_hero_btn_secondary_link', true ),
-		'image_id'         => absint( get_post_meta( $post->ID, '_cetech_hero_image', true ) ),
+		'image_id'           => absint( get_post_meta( $post->ID, '_cetech_hero_image', true ) ),
+		'bg_image_id'        => $bg_image_id,
+		'bg_image_url'       => $bg_image_url ? $bg_image_url : '',
 	);
 }
 
