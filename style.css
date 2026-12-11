@@ -4,7 +4,7 @@ Theme URI: https://www.starfez.com
 Description: Tema filho do Divi com identidade visual CE Tech, incluindo tela de login personalizada.
 Author: Leandro Gabriel
 Author URI: https://www.starfez.com
-Version: 2.8.18
+Version: 2.8.19
 Template: Divi
 */
 
@@ -1161,12 +1161,12 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00C9A0).
 @media (max-width: 1023px) {
 	.cetech-hero {
 		margin-top: -92px;
-		min-height: 100svh;
+		min-height: calc(100svh + 92px);
 	}
 
 	.cetech-hero__slide,
 	.cetech-hero__content {
-		min-height: 100svh;
+		min-height: calc(100svh + 92px);
 	}
 
 	.cetech-hero__content {
@@ -1189,12 +1189,12 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00C9A0).
 
 @media (max-width: 767px) {
 	.cetech-hero {
-		min-height: 100svh;
+		min-height: calc(100svh + 92px);
 	}
 
 	.cetech-hero__slide,
 	.cetech-hero__content {
-		min-height: 100svh;
+		min-height: calc(100svh + 92px);
 	}
 
 	.cetech-hero__content {
