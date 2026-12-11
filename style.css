@@ -4,7 +4,7 @@ Theme URI: https://www.starfez.com
 Description: Tema filho do Divi com identidade visual CE Tech, incluindo tela de login personalizada.
 Author: Leandro Gabriel
 Author URI: https://www.starfez.com
-Version: 2.8.14
+Version: 2.8.15
 Template: Divi
 */
 
@@ -340,15 +340,15 @@ body.login .success {
 /*============================================================
 CE TECH - Header global (redesign 2.0.0)
 Caixa flutuante centralizada: logo | menu | acoes.
-Identidade visual: azul (#2020EE) e turquesa/verde (#00E8A8).
+Identidade visual: azul (#2020EE) e turquesa/verde (#00C9A0).
 ============================================================*/
 
 :root {
 	--cetech-blue: #2020EE;
 	--cetech-blue-dark: #1515C0;
 	--cetech-blue-light: #EEF1FF;
-	--cetech-green: #00E8A8;
-	--cetech-green-dark: #00C48E;
+	--cetech-green: #00C9A0;
+	--cetech-green-dark: #00AE88;
 	--cetech-ink: #1a1a2e;
 	--cetech-muted: #555555;
 	--cetech-border: #e8e8f0;
@@ -611,7 +611,7 @@ Identidade visual: azul (#2020EE) e turquesa/verde (#00E8A8).
 }
 
 .cetech-header__btn:focus-visible {
-	outline: 3px solid rgba(0, 232, 168, 0.45);
+	outline: 3px solid rgba(0, 201, 160, 0.45);
 	outline-offset: 2px;
 }
 
@@ -916,7 +916,7 @@ Identidade visual: azul (#2020EE) e turquesa/verde (#00E8A8).
 /*============================================================
 CE TECH - Hero section dinâmica (home)
 Conteudo vem do CPT "Hero". Layout: banner full-screen com imagem de fundo.
-Identidade visual: azul (#2020EE) e verde/turquesa (#00E8A8).
+Identidade visual: azul (#2020EE) e verde/turquesa (#00C9A0).
 ============================================================*/
 .cetech-hero {
 	position: relative;
@@ -983,7 +983,7 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00E8A8).
 /* Gradiente base + fallback quando não houver imagem cadastrada */
 .cetech-hero__slide:not([style*="--cetech-hero-bg-image"]) .cetech-hero__bg {
 	background-image:
-		radial-gradient(900px 500px at 15% 20%, rgba(0, 232, 168, 0.22), rgba(0, 232, 168, 0) 60%),
+		radial-gradient(900px 500px at 15% 20%, rgba(0, 201, 160, 0.22), rgba(0, 201, 160, 0) 60%),
 		radial-gradient(900px 520px at 85% 25%, rgba(32, 32, 238, 0.45), rgba(32, 32, 238, 0) 62%),
 		linear-gradient(135deg, #0a1030 0%, #121a57 45%, #0a2f4a 100%);
 }
@@ -1041,7 +1041,7 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00E8A8).
 	height: 9px;
 	border-radius: 50%;
 	background: var(--cetech-green);
-	box-shadow: 0 0 0 5px rgba(0, 232, 168, 0.20), 0 0 18px rgba(0, 232, 168, 0.55);
+	box-shadow: 0 0 0 5px rgba(0, 201, 160, 0.20), 0 0 18px rgba(0, 201, 160, 0.55);
 	flex: 0 0 auto;
 }
 
@@ -1090,7 +1090,7 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00E8A8).
 }
 
 .cetech-hero__btn:focus-visible {
-	outline: 3px solid rgba(0, 232, 168, 0.55);
+	outline: 3px solid rgba(0, 201, 160, 0.55);
 	outline-offset: 3px;
 }
 
@@ -1109,8 +1109,8 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00E8A8).
 
 .cetech-hero__btn--secondary {
 	color: #ffffff;
-	background: rgba(0, 214, 155, 0.14);
-	border-color: rgba(0, 232, 168, 0.85);
+	background: rgba(0, 184, 146, 0.14);
+	border-color: rgba(0, 201, 160, 0.85);
 	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 	backdrop-filter: blur(6px);
 	-webkit-backdrop-filter: blur(6px);
@@ -1118,11 +1118,11 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00E8A8).
 
 .cetech-hero__btn--secondary:hover,
 .cetech-hero__btn--secondary:focus-visible {
-	background: #00D69B;
-	border-color: #00D69B;
+	background: #00B892;
+	border-color: #00B892;
 	color: #062a22;
 	transform: translateY(-2px);
-	box-shadow: 0 16px 30px rgba(0, 214, 155, 0.28);
+	box-shadow: 0 16px 30px rgba(0, 184, 146, 0.28);
 }
 
 /* ---------- Navegação (múltiplos heroes) ---------- */
@@ -1159,12 +1159,12 @@ Identidade visual: azul (#2020EE) e verde/turquesa (#00E8A8).
 
 .cetech-hero__nav-dot.is-active {
 	width: 34px;
-	background: #00E8A8;
-	box-shadow: 0 0 0 4px rgba(0, 232, 168, 0.16);
+	background: #00C9A0;
+	box-shadow: 0 0 0 4px rgba(0, 201, 160, 0.16);
 }
 
 .cetech-hero__nav-dot:focus-visible {
-	outline: 3px solid rgba(0, 232, 168, 0.55);
+	outline: 3px solid rgba(0, 201, 160, 0.55);
 	outline-offset: 3px;
 }
 

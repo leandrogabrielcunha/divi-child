@@ -35,7 +35,7 @@ body.cetech-has-page-hero #main-content .et_pb_post_title {
 	background-color: #08183a;
 	background-image:
 		radial-gradient(900px 420px at 80% 20%, rgba(32, 32, 238, 0.40), rgba(32, 32, 238, 0) 62%),
-		radial-gradient(700px 360px at 15% 75%, rgba(0, 232, 168, 0.16), rgba(0, 232, 168, 0) 60%),
+		radial-gradient(700px 360px at 15% 75%, rgba(0, 201, 160, 0.16), rgba(0, 201, 160, 0) 60%),
 		linear-gradient(135deg, #071a3d 0%, #0f2d6a 52%, #0a2458 100%);
 	background-size: cover;
 	background-position: center;
@@ -66,10 +66,10 @@ body.cetech-has-page-hero #main-content .et_pb_post_title {
 	right: 6%;
 	width: 420px;
 	height: 420px;
-	border: 1px solid rgba(0, 232, 168, 0.16);
+	border: 1px solid rgba(0, 201, 160, 0.16);
 	border-radius: 50%;
 	box-shadow:
-		0 0 0 48px rgba(0, 232, 168, 0.03),
+		0 0 0 48px rgba(0, 201, 160, 0.03),
 		0 0 0 96px rgba(32, 32, 238, 0.04);
 	pointer-events: none;
 }
@@ -81,7 +81,7 @@ body.cetech-has-page-hero #main-content .et_pb_post_title {
 	bottom: 18%;
 	width: 180px;
 	height: 1px;
-	background: linear-gradient(90deg, rgba(0, 232, 168, 0.0), rgba(0, 232, 168, 0.55), rgba(0, 232, 168, 0.0));
+	background: linear-gradient(90deg, rgba(0, 201, 160, 0.0), rgba(0, 201, 160, 0.55), rgba(0, 201, 160, 0.0));
 	box-shadow: 0 18px 0 rgba(32, 86, 210, 0.25), 0 -18px 0 rgba(32, 86, 210, 0.18);
 	pointer-events: none;
 }
@@ -115,7 +115,7 @@ body.cetech-has-page-hero #main-content .et_pb_post_title {
 	width: 34px;
 	height: 2px;
 	border-radius: 2px;
-	background: linear-gradient(90deg, #00E8A8 0%, #2a6bff 100%);
+	background: linear-gradient(90deg, #00C9A0 0%, #2a6bff 100%);
 	flex: 0 0 auto;
 }
 
@@ -170,7 +170,7 @@ body.cetech-has-page-hero #main-content .et_pb_post_title {
 }
 
 .cetech-page-hero__btn:focus-visible {
-	outline: 3px solid rgba(0, 232, 168, 0.55);
+	outline: 3px solid rgba(0, 201, 160, 0.55);
 	outline-offset: 3px;
 }
 
