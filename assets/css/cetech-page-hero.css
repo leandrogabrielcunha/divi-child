@@ -4,6 +4,12 @@
    conteúdo alinhado à esquerda. Não se aplica à Home.
    ============================================================ */
 
+/* Evita duplicação com o hero padrão do Divi quando o hero interno CeTech está ativo. */
+body.cetech-has-page-hero #main-content .et_pb_fullwidth_header,
+body.cetech-has-page-hero #main-content .et_pb_post_title {
+	display: none !important;
+}
+
 .cetech-page-hero {
 	position: relative;
 	margin-top: -96px;

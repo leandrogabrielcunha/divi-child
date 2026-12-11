@@ -40,7 +40,7 @@ function cetech_page_hero_meta_box_render( $post ) {
 	$bg_image_id = absint( get_post_meta( $post->ID, '_cetech_page_hero_bg_image', true ) );
 
 	if ( '' === $enabled ) {
-		$enabled = '0';
+		$enabled = '1';
 	}
 	?>
 	<div class="cetech-page-hero-admin">
@@ -237,7 +237,14 @@ function cetech_page_hero_should_render() {
 		return false;
 	}
 
-	return '1' === (string) get_post_meta( $page_id, '_cetech_page_hero_enabled', true );
+	$enabled = get_post_meta( $page_id, '_cetech_page_hero_enabled', true );
+
+	// Padrão: ativo em páginas internas (pode ser desativado no metabox).
+	if ( '' === $enabled ) {
+		return true;
+	}
+
+	return '1' === (string) $enabled;
 }
 
 /**
