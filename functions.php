@@ -94,6 +94,11 @@ require_once get_stylesheet_directory() . '/includes/cetech-header.php';
 require_once get_stylesheet_directory() . '/includes/cetech-hero.php';
 
 /*================================================
+#CE Tech - Hero interno padrão (páginas internas)
+================================================*/
+require_once get_stylesheet_directory() . '/includes/cetech-page-hero.php';
+
+/*================================================
 #CE Tech - Planos (cards via shortcode [planos])
 ================================================*/
 require_once get_stylesheet_directory() . '/includes/cetech-planos.php';

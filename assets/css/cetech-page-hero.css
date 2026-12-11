@@ -1,0 +1,251 @@
+/* ============================================================
+   HERO INTERNO PADRÃO - PÁGINAS (CeTech)
+   Faixa 40vh com imagem de fundo, overlay azul-marinho e
+   conteúdo alinhado à esquerda. Não se aplica à Home.
+   ============================================================ */
+
+.cetech-page-hero {
+	position: relative;
+	margin-top: -96px;
+	min-height: max(40vh, 320px);
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	background: #08183a;
+	color: #fff;
+	font-family: var(--cetech-font, 'Montserrat', sans-serif);
+	isolation: isolate;
+}
+
+.cetech-page-hero *,
+.cetech-page-hero *::before,
+.cetech-page-hero *::after {
+	box-sizing: border-box;
+}
+
+.cetech-page-hero__bg {
+	position: absolute;
+	inset: 0;
+	background-color: #08183a;
+	background-image:
+		radial-gradient(900px 420px at 80% 20%, rgba(32, 32, 238, 0.40), rgba(32, 32, 238, 0) 62%),
+		radial-gradient(700px 360px at 15% 75%, rgba(0, 232, 168, 0.16), rgba(0, 232, 168, 0) 60%),
+		linear-gradient(135deg, #071a3d 0%, #0f2d6a 52%, #0a2458 100%);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	transform: scale(1);
+	z-index: 0;
+}
+
+.cetech-page-hero__bg[style*="--cetech-page-hero-bg-image"] {
+	background-image: var(--cetech-page-hero-bg-image);
+}
+
+/* Overlay azul-marinho + gradiente para legibilidade */
+.cetech-page-hero__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background:
+		linear-gradient(90deg, rgba(6, 20, 52, 0.88) 0%, rgba(8, 28, 72, 0.72) 38%, rgba(10, 30, 70, 0.38) 100%),
+		linear-gradient(180deg, rgba(5, 14, 40, 0.52) 0%, rgba(5, 14, 40, 0.18) 45%, rgba(5, 14, 40, 0.62) 100%);
+}
+
+/* Detalhe discreto de conectividade (linhas/circuito) */
+.cetech-page-hero__overlay::before {
+	content: '';
+	position: absolute;
+	top: -40px;
+	right: 6%;
+	width: 420px;
+	height: 420px;
+	border: 1px solid rgba(0, 232, 168, 0.16);
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 48px rgba(0, 232, 168, 0.03),
+		0 0 0 96px rgba(32, 32, 238, 0.04);
+	pointer-events: none;
+}
+
+.cetech-page-hero__overlay::after {
+	content: '';
+	position: absolute;
+	right: 10%;
+	bottom: 18%;
+	width: 180px;
+	height: 1px;
+	background: linear-gradient(90deg, rgba(0, 232, 168, 0.0), rgba(0, 232, 168, 0.55), rgba(0, 232, 168, 0.0));
+	box-shadow: 0 18px 0 rgba(32, 86, 210, 0.25), 0 -18px 0 rgba(32, 86, 210, 0.18);
+	pointer-events: none;
+}
+
+.cetech-page-hero__inner {
+	position: relative;
+	z-index: 2;
+	width: 80%;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 128px 0 56px;
+}
+
+.cetech-page-hero__content {
+	max-width: 760px;
+}
+
+.cetech-page-hero__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 18px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.cetech-page-hero__eyebrow-line {
+	width: 34px;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, #00E8A8 0%, #2a6bff 100%);
+	flex: 0 0 auto;
+}
+
+.cetech-page-hero__title {
+	margin: 0;
+	font-size: clamp(32px, 4.2vw, 56px);
+	line-height: 1.08;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: #ffffff;
+	text-wrap: balance;
+	text-shadow: 0 8px 28px rgba(0, 0, 0, 0.20);
+}
+
+.cetech-page-hero__desc {
+	margin: 18px 0 0;
+	max-width: 680px;
+	font-size: clamp(15px, 1.35vw, 19px);
+	line-height: 1.75;
+	color: rgba(255, 255, 255, 0.88);
+	text-wrap: pretty;
+}
+
+.cetech-page-hero__actions {
+	margin-top: 28px;
+}
+
+.cetech-page-hero__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 50px;
+	padding: 0 30px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #2020EE 0%, #3a52ff 100%);
+	color: #ffffff;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.2px;
+	text-decoration: none;
+	border: 1.5px solid transparent;
+	box-shadow: 0 14px 30px rgba(32, 32, 238, 0.32);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cetech-page-hero__btn:hover,
+.cetech-page-hero__btn:focus-visible {
+	transform: translateY(-2px);
+	box-shadow: 0 20px 36px rgba(32, 32, 238, 0.40);
+	filter: brightness(1.06);
+	color: #ffffff;
+}
+
+.cetech-page-hero__btn:focus-visible {
+	outline: 3px solid rgba(0, 232, 168, 0.55);
+	outline-offset: 3px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1023px) {
+	.cetech-page-hero {
+		margin-top: -68px;
+		min-height: max(38vh, 300px);
+	}
+
+	.cetech-page-hero__inner {
+		width: 100%;
+		max-width: 100%;
+		padding: 112px 5% 48px;
+	}
+
+	.cetech-page-hero__content {
+		max-width: 640px;
+	}
+
+	.cetech-page-hero__overlay {
+		background:
+			linear-gradient(90deg, rgba(6, 20, 52, 0.86) 0%, rgba(8, 28, 72, 0.68) 55%, rgba(10, 30, 70, 0.42) 100%),
+			linear-gradient(180deg, rgba(5, 14, 40, 0.50) 0%, rgba(5, 14, 40, 0.20) 45%, rgba(5, 14, 40, 0.62) 100%);
+	}
+}
+
+@media (max-width: 767px) {
+	.cetech-page-hero {
+		min-height: 280px;
+		height: auto;
+	}
+
+	.cetech-page-hero__inner {
+		padding: 104px 20px 44px;
+	}
+
+	.cetech-page-hero__content {
+		max-width: 100%;
+	}
+
+	.cetech-page-hero__eyebrow {
+		margin-bottom: 14px;
+		font-size: 11px;
+	}
+
+	.cetech-page-hero__title {
+		font-size: clamp(30px, 8.2vw, 42px);
+	}
+
+	.cetech-page-hero__desc {
+		font-size: 15px;
+		line-height: 1.7;
+		margin-top: 14px;
+	}
+
+	.cetech-page-hero__overlay::before {
+		width: 260px;
+		height: 260px;
+		right: -40px;
+		top: -20px;
+	}
+
+	.cetech-page-hero__overlay::after {
+		display: none;
+	}
+}
+
+@media (max-width: 480px) {
+	.cetech-page-hero__inner {
+		padding: 100px 16px 40px;
+	}
+
+	.cetech-page-hero__btn {
+		width: 100%;
+		max-width: 320px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cetech-page-hero__btn {
+		transition: none !important;
+	}
+}
