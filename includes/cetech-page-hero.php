@@ -227,7 +227,7 @@ add_action( 'wp_enqueue_scripts', 'cetech_page_hero_enqueue_assets' );
  * 5. Condição de renderização
  * ------------------------------------------------------------ */
 function cetech_page_hero_should_render() {
-	if ( ! is_page() || is_front_page() ) {
+	if ( is_admin() || is_front_page() || ! is_singular( 'page' ) ) {
 		return false;
 	}
 
@@ -239,8 +239,8 @@ function cetech_page_hero_should_render() {
 
 	$enabled = get_post_meta( $page_id, '_cetech_page_hero_enabled', true );
 
-	// Padrão: ativo em páginas internas (pode ser desativado no metabox).
-	if ( '' === $enabled ) {
+	// Padrão: ativo em todas as páginas internas (pode ser desativado no metabox).
+	if ( '' === $enabled || false === $enabled ) {
 		return true;
 	}
 
