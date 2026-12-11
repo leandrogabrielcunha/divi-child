@@ -6,7 +6,24 @@
 
 /* Evita duplicação com o hero padrão do Divi quando o hero interno CeTech está ativo. */
 body.cetech-has-page-hero #main-content .et_pb_fullwidth_header,
-body.cetech-has-page-hero #main-content .et_pb_post_title {
+body.cetech-has-page-hero #main-content .et_pb_post_title,
+body.single-post.cetech-has-page-hero #main-content .et_post_meta_wrapper > h1.entry-title,
+body.single-post.cetech-has-page-hero #main-content h1.entry-title {
+	display: none !important;
+}
+
+/* Single post (artigo): conteúdo em largura total, sem sidebar do Divi */
+body.single-post #main-content .container::before {
+	display: none !important;
+}
+
+body.single-post #left-area {
+	width: 100% !important;
+	padding-right: 0 !important;
+	float: none !important;
+}
+
+body.single-post #sidebar {
 	display: none !important;
 }
 
