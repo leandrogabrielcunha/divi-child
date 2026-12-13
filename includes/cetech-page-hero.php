@@ -230,6 +230,14 @@ function cetech_page_hero_should_render() {
 	}
 
 	// Global: ativo em páginas internas e artigos (exceto página inicial).
+	// Evita duplicar hero quando a página já possui landing page própria por shortcode.
+	if ( is_singular( 'page' ) ) {
+		$post = get_post( $object_id );
+		if ( $post instanceof WP_Post && has_shortcode( (string) $post->post_content, 'cetech_ip_fixo' ) ) {
+			return false;
+		}
+	}
+
 	return true;
 }
 

@@ -1,0 +1,913 @@
+/* ==========================================
+   CE TECH - Landing IP Fixo (shortcode)
+   Namespace: .cetech-ip-fixo
+   ========================================== */
+.cetech-ip-fixo {
+	--ipf-bg: #ffffff;
+	--ipf-bg-soft: #f3fbf8;
+	--ipf-ink: #172233;
+	--ipf-muted: #5e6b7c;
+	--ipf-line: #dbe7e3;
+	--ipf-green: #00a87f;
+	--ipf-green-dark: #008f6c;
+	--ipf-green-pale: #eaf8f3;
+	--ipf-petrol: #0f2f3a;
+	--ipf-petrol-2: #163d4a;
+	--ipf-white: #ffffff;
+	--ipf-radius: 14px;
+	--ipf-shadow: 0 10px 30px rgba(18, 36, 43, 0.06);
+	--ipf-container: 1200px;
+	color: var(--ipf-ink);
+	background: var(--ipf-bg);
+	font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+	line-height: 1.6;
+	overflow: hidden;
+}
+
+.cetech-ip-fixo *,
+.cetech-ip-fixo *::before,
+.cetech-ip-fixo *::after {
+	box-sizing: border-box;
+}
+
+.cetech-ip-fixo img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.cetech-ip-fixo a {
+	text-decoration: none;
+}
+
+.cetech-ip-fixo p,
+.cetech-ip-fixo h1,
+.cetech-ip-fixo h2,
+.cetech-ip-fixo h3,
+.cetech-ip-fixo ul {
+	margin: 0;
+	padding: 0;
+}
+
+.cetech-ip-fixo ul {
+	list-style: none;
+}
+
+.cetech-ip-fixo__container {
+	width: min(100% - 48px, var(--ipf-container));
+	margin: 0 auto;
+}
+
+.cetech-ip-fixo__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ipf-green-dark);
+	margin-bottom: 18px;
+}
+
+.cetech-ip-fixo__tag::before {
+	content: "";
+	width: 28px;
+	height: 2px;
+	background: #00c9a0;
+	border-radius: 2px;
+	flex: 0 0 auto;
+}
+
+.cetech-ip-fixo__tag--light {
+	color: #9fe7d2;
+}
+
+.cetech-ip-fixo__tag--light::before {
+	background: #00c9a0;
+}
+
+.cetech-ip-fixo__title {
+	font-size: clamp(30px, 4vw, 46px);
+	line-height: 1.15;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: #142033;
+	margin-bottom: 20px;
+}
+
+.cetech-ip-fixo__highlight {
+	color: #00a87f;
+}
+
+.cetech-ip-fixo__text {
+	font-size: 17px;
+	line-height: 1.8;
+	color: var(--ipf-muted);
+	margin-bottom: 16px;
+}
+
+.cetech-ip-fixo__lead {
+	font-size: 18px;
+	line-height: 1.75;
+	color: var(--ipf-muted);
+	max-width: 720px;
+}
+
+/* Buttons */
+.cetech-ip-fixo__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px 28px;
+	background: #00a87f;
+	color: #fff;
+	border: 1px solid #00a87f;
+	border-radius: 8px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+	box-shadow: 0 8px 20px rgba(0, 168, 127, 0.18);
+	cursor: pointer;
+}
+
+.cetech-ip-fixo__btn:hover,
+.cetech-ip-fixo__btn:focus-visible {
+	background: #008f6c;
+	border-color: #008f6c;
+	color: #fff;
+	transform: translateY(-1px);
+}
+
+.cetech-ip-fixo__btn:focus-visible,
+.cetech-ip-fixo__faq-button:focus-visible {
+	outline: 3px solid rgba(0, 201, 160, 0.28);
+	outline-offset: 3px;
+}
+
+.cetech-ip-fixo__btn-icon {
+	display: inline-flex;
+	width: 20px;
+	height: 20px;
+}
+
+.cetech-ip-fixo__btn-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+/* HERO */
+.cetech-ip-fixo__hero {
+	position: relative;
+	background: linear-gradient(135deg, #0f313d 0%, #163f4a 55%, #123845 100%);
+	color: #fff;
+	padding: 88px 0 72px;
+	overflow: hidden;
+}
+
+.cetech-ip-fixo__hero-bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.cetech-ip-fixo__hero-grid {
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+	background-size: 44px 44px;
+	opacity: 0.7;
+}
+
+.cetech-ip-fixo__hero-node {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #00c9a0;
+	box-shadow: 0 0 0 8px rgba(0, 201, 160, 0.08);
+}
+
+.cetech-ip-fixo__hero-node--a { top: 18%; right: 48%; }
+.cetech-ip-fixo__hero-node--b { bottom: 16%; left: 8%; }
+
+.cetech-ip-fixo__hero-line {
+	position: absolute;
+	height: 1px;
+	background: linear-gradient(90deg, rgba(0,201,160,0), rgba(0,201,160,0.55), rgba(0,201,160,0));
+}
+
+.cetech-ip-fixo__hero-line--a { width: 280px; top: 20%; left: 6%; transform: rotate(-12deg); }
+.cetech-ip-fixo__hero-line--b { width: 220px; bottom: 18%; right: 42%; transform: rotate(18deg); }
+
+.cetech-ip-fixo__hero-inner {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	gap: 42px;
+	align-items: center;
+}
+
+.cetech-ip-fixo__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #a9ead8;
+	margin-bottom: 22px;
+}
+
+.cetech-ip-fixo__eyebrow-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #00c9a0;
+	box-shadow: 0 0 0 6px rgba(0,201,160,0.12);
+}
+
+.cetech-ip-fixo__hero-title {
+	font-size: clamp(34px, 4.8vw, 58px);
+	line-height: 1.1;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	color: #fff;
+	margin-bottom: 22px;
+	max-width: 760px;
+}
+
+.cetech-ip-fixo__hero-title .cetech-ip-fixo__highlight {
+	color: #4ee0b8;
+}
+
+.cetech-ip-fixo__hero-subtitle {
+	font-size: 20px;
+	line-height: 1.7;
+	color: #e6f3ef;
+	max-width: 700px;
+	margin-bottom: 18px;
+	font-weight: 500;
+}
+
+.cetech-ip-fixo__hero-desc {
+	font-size: 16px;
+	line-height: 1.85;
+	color: #cfe2dc;
+	max-width: 700px;
+	margin-bottom: 30px;
+}
+
+.cetech-ip-fixo__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	align-items: center;
+}
+
+.cetech-ip-fixo__hero-points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px 28px;
+	margin-top: 28px;
+}
+
+.cetech-ip-fixo__hero-point {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: #d8ece7;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.cetech-ip-fixo__hero-point svg {
+	width: 18px;
+	height: 18px;
+	color: #4ee0b8;
+	flex: 0 0 auto;
+}
+
+.cetech-ip-fixo__hero-media-frame {
+	position: relative;
+	border-radius: 18px;
+	overflow: hidden;
+	border: 1px solid rgba(255,255,255,0.12);
+	box-shadow: 0 24px 50px rgba(0,0,0,0.22);
+	background: #123845;
+}
+
+.cetech-ip-fixo__hero-media-frame img {
+	width: 100%;
+	height: 520px;
+	object-fit: cover;
+	filter: saturate(0.75) brightness(0.88);
+}
+
+.cetech-ip-fixo__hero-media-frame::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(15,49,61,0.08) 0%, rgba(15,49,61,0.35) 100%);
+	pointer-events: none;
+}
+
+.cetech-ip-fixo__hero-float {
+	position: absolute;
+	left: 24px;
+	bottom: 24px;
+	z-index: 2;
+	background: rgba(255,255,255,0.96);
+	color: #18303a;
+	padding: 16px 20px;
+	border-radius: 12px;
+	min-width: 200px;
+	box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+	border: 1px solid rgba(255,255,255,0.8);
+}
+
+.cetech-ip-fixo__hero-float-label {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #5f7580;
+	margin-bottom: 4px;
+}
+
+.cetech-ip-fixo__hero-float-value {
+	display: block;
+	font-size: 20px;
+	line-height: 1.2;
+	color: #0f6a58;
+}
+
+/* Sections */
+.cetech-ip-fixo__section {
+	padding: 88px 0;
+	background: #fff;
+}
+
+.cetech-ip-fixo__section--soft {
+	background: #f3fbf8;
+}
+
+.cetech-ip-fixo__section-head {
+	margin-bottom: 38px;
+}
+
+.cetech-ip-fixo__section-head--center {
+	text-align: center;
+	max-width: 760px;
+	margin-left: auto;
+	margin-right: auto;
+	margin-bottom: 44px;
+}
+
+.cetech-ip-fixo__section-head--center .cetech-ip-fixo__tag {
+	justify-content: center;
+}
+
+.cetech-ip-fixo__section-head--center .cetech-ip-fixo__lead {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* About */
+.cetech-ip-fixo__about-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 56px;
+	align-items: center;
+}
+
+.cetech-ip-fixo__about-media-frame {
+	border-radius: 18px;
+	overflow: hidden;
+	border: 1px solid #dbe7e3;
+	box-shadow: 0 18px 40px rgba(18, 36, 43, 0.08);
+	background: #e9f2ef;
+}
+
+.cetech-ip-fixo__about-media-frame img {
+	width: 100%;
+	height: 470px;
+	object-fit: cover;
+	filter: saturate(0.72) brightness(0.96);
+}
+
+.cetech-ip-fixo__about-note {
+	margin-top: 28px;
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	padding: 18px 20px;
+	background: #f0faf7;
+	border: 1px solid #d6ebe5;
+	border-radius: 12px;
+}
+
+.cetech-ip-fixo__about-note-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	color: #00a87f;
+	flex: 0 0 auto;
+	margin-top: 2px;
+}
+
+.cetech-ip-fixo__about-note-icon svg {
+	width: 28px;
+	height: 28px;
+}
+
+.cetech-ip-fixo__about-note-text {
+	font-size: 15px;
+	line-height: 1.75;
+	color: #39505a;
+	font-weight: 600;
+}
+
+/* Benefits */
+.cetech-ip-fixo__benefits-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.cetech-ip-fixo__card {
+	background: #fff;
+	border: 1px solid #dceae6;
+	border-radius: 14px;
+	padding: 30px 26px;
+	box-shadow: 0 6px 18px rgba(20, 38, 45, 0.04);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cetech-ip-fixo__card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 14px 30px rgba(20, 38, 45, 0.08);
+	border-color: #bfe5d8;
+}
+
+.cetech-ip-fixo__card-icon {
+	width: 54px;
+	height: 54px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 12px;
+	background: #ebf8f4;
+	color: #00a07a;
+	margin-bottom: 20px;
+}
+
+.cetech-ip-fixo__card-icon svg {
+	width: 28px;
+	height: 28px;
+}
+
+.cetech-ip-fixo__card-title {
+	font-size: 21px;
+	line-height: 1.3;
+	font-weight: 700;
+	color: #17283a;
+	margin-bottom: 12px;
+}
+
+.cetech-ip-fixo__card-text {
+	font-size: 15px;
+	line-height: 1.75;
+	color: #5f6e7d;
+}
+
+/* Audience + compare */
+.cetech-ip-fixo__audience-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 42px;
+	align-items: start;
+}
+
+.cetech-ip-fixo__audience-list {
+	margin-top: 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.cetech-ip-fixo__audience-item {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.cetech-ip-fixo__audience-icon {
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: #eff9f6;
+	border: 1px solid #d8ece6;
+	color: #00a07a;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+}
+
+.cetech-ip-fixo__audience-icon svg {
+	width: 22px;
+	height: 22px;
+}
+
+.cetech-ip-fixo__audience-item-title {
+	display: block;
+	font-size: 16px;
+	line-height: 1.4;
+	color: #18283a;
+	margin-bottom: 4px;
+}
+
+.cetech-ip-fixo__audience-item-text {
+	display: block;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #5f6e7d;
+}
+
+.cetech-ip-fixo__compare-panel {
+	background: #fff;
+	border: 1px solid #dbe8e4;
+	border-radius: 18px;
+	box-shadow: 0 14px 34px rgba(20, 38, 45, 0.06);
+	overflow: hidden;
+}
+
+.cetech-ip-fixo__compare-panel-head {
+	padding: 28px 28px 18px;
+	border-bottom: 1px solid #e3ece9;
+	background: linear-gradient(180deg, #fbfffd 0%, #f3faf8 100%);
+}
+
+.cetech-ip-fixo__compare-panel-label {
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #6a8290;
+	margin-bottom: 8px;
+}
+
+.cetech-ip-fixo__compare-panel-title {
+	font-size: 28px;
+	line-height: 1.2;
+	color: #17283a;
+	font-weight: 800;
+}
+
+.cetech-ip-fixo__compare-table-wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.cetech-ip-fixo__compare-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 560px;
+}
+
+.cetech-ip-fixo__compare-table th,
+.cetech-ip-fixo__compare-table td {
+	padding: 18px 20px;
+	text-align: left;
+	vertical-align: top;
+	font-size: 15px;
+	line-height: 1.7;
+	border-bottom: 1px solid #e6eeeb;
+}
+
+.cetech-ip-fixo__compare-table tbody tr:last-child th,
+.cetech-ip-fixo__compare-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.cetech-ip-fixo__compare-th {
+	font-size: 14px;
+	font-weight: 700;
+	color: #203446;
+	background: #fff;
+}
+
+.cetech-ip-fixo__compare-th--feature {
+	width: 24%;
+}
+
+.cetech-ip-fixo__compare-th--highlight,
+.cetech-ip-fixo__compare-fixed {
+	background: #edf9f5;
+}
+
+.cetech-ip-fixo__compare-th--highlight {
+	color: #0b7f65;
+}
+
+.cetech-ip-fixo__compare-feature {
+	font-weight: 700;
+	color: #1a2d40;
+	width: 24%;
+}
+
+.cetech-ip-fixo__compare-dynamic {
+	color: #657585;
+}
+
+.cetech-ip-fixo__compare-fixed {
+	color: #1f5f56;
+	font-weight: 600;
+}
+
+/* FAQ */
+.cetech-ip-fixo__faq-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	gap: 42px;
+	align-items: start;
+}
+
+.cetech-ip-fixo__faq-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.cetech-ip-fixo__faq-item {
+	background: #fff;
+	border: 1px solid #dce8e5;
+	border-radius: 12px;
+	overflow: hidden;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cetech-ip-fixo__faq-item.is-open {
+	border-color: #bfe5d8;
+	box-shadow: 0 10px 24px rgba(20, 38, 45, 0.05);
+}
+
+.cetech-ip-fixo__faq-heading {
+	margin: 0;
+}
+
+.cetech-ip-fixo__faq-button {
+	width: 100%;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 22px 24px;
+	background: transparent;
+	border: 0;
+	text-align: left;
+	cursor: pointer;
+	color: #18283a;
+	font: inherit;
+}
+
+.cetech-ip-fixo__faq-question {
+	font-size: 17px;
+	line-height: 1.55;
+	font-weight: 700;
+	color: #18283a;
+}
+
+.cetech-ip-fixo__faq-icon {
+	width: 24px;
+	height: 24px;
+	color: #00a07a;
+	flex: 0 0 auto;
+	margin-top: 2px;
+}
+
+.cetech-ip-fixo__faq-icon svg {
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.cetech-ip-fixo__faq-icon-minus { display: none; }
+.cetech-ip-fixo__faq-item.is-open .cetech-ip-fixo__faq-icon-plus { display: none; }
+.cetech-ip-fixo__faq-item.is-open .cetech-ip-fixo__faq-icon-minus { display: block; }
+
+.cetech-ip-fixo__faq-answer {
+	border-top: 1px solid #e6eeeb;
+}
+
+.cetech-ip-fixo__faq-answer[hidden] {
+	display: none;
+}
+
+.cetech-ip-fixo__faq-answer-inner {
+	padding: 0 24px 24px;
+}
+
+.cetech-ip-fixo__faq-answer p {
+	margin: 18px 0 0;
+	font-size: 15px;
+	line-height: 1.8;
+	color: #5f6e7d;
+}
+
+/* CTA final */
+.cetech-ip-fixo__cta {
+	background: linear-gradient(135deg, #10323e 0%, #163f4a 100%);
+	padding: 34px 0;
+	color: #fff;
+}
+
+.cetech-ip-fixo__cta-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
+	gap: 34px;
+	align-items: center;
+}
+
+.cetech-ip-fixo__cta-media-frame {
+	position: relative;
+	border-radius: 16px;
+	overflow: hidden;
+	min-height: 240px;
+	border: 1px solid rgba(255,255,255,0.12);
+}
+
+.cetech-ip-fixo__cta-media-frame img {
+	width: 100%;
+	height: 100%;
+	min-height: 240px;
+	object-fit: cover;
+	filter: saturate(0.3) brightness(0.72);
+}
+
+.cetech-ip-fixo__cta-media-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(16,50,62,0.1), rgba(16,50,62,0.45));
+}
+
+.cetech-ip-fixo__cta-title {
+	font-size: clamp(30px, 3.8vw, 48px);
+	line-height: 1.15;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	margin-bottom: 16px;
+	color: #fff;
+}
+
+.cetech-ip-fixo__cta-title .cetech-ip-fixo__highlight {
+	color: #4ee0b8;
+}
+
+.cetech-ip-fixo__cta-text {
+	font-size: 17px;
+	line-height: 1.8;
+	color: #dbeae6;
+	margin-bottom: 12px;
+	max-width: 720px;
+}
+
+.cetech-ip-fixo__cta-note {
+	font-size: 15px;
+	line-height: 1.75;
+	color: #b8d4cd;
+}
+
+.cetech-ip-fixo__cta-action {
+	justify-self: end;
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+	.cetech-ip-fixo__hero-inner,
+	.cetech-ip-fixo__about-grid,
+	.cetech-ip-fixo__audience-grid,
+	.cetech-ip-fixo__faq-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.cetech-ip-fixo__hero-media-frame img {
+		height: 420px;
+	}
+
+	.cetech-ip-fixo__cta-inner {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+
+	.cetech-ip-fixo__cta-action {
+		justify-self: start;
+	}
+
+	.cetech-ip-fixo__cta-media-frame,
+	.cetech-ip-fixo__cta-media-frame img {
+		min-height: 220px;
+		max-height: 320px;
+	}
+}
+
+@media (max-width: 980px) {
+	.cetech-ip-fixo__benefits-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.cetech-ip-fixo__section {
+		padding: 72px 0;
+	}
+
+	.cetech-ip-fixo__hero {
+		padding: 72px 0 56px;
+	}
+}
+
+@media (max-width: 680px) {
+	.cetech-ip-fixo__container {
+		width: min(100% - 40px, var(--ipf-container));
+	}
+
+	.cetech-ip-fixo__hero {
+		padding: 56px 0 44px;
+	}
+
+	.cetech-ip-fixo__hero-title {
+		font-size: 36px;
+	}
+
+	.cetech-ip-fixo__hero-subtitle {
+		font-size: 18px;
+	}
+
+	.cetech-ip-fixo__hero-desc,
+	.cetech-ip-fixo__text,
+	.cetech-ip-fixo__lead {
+		font-size: 16px;
+	}
+
+	.cetech-ip-fixo__hero-media-frame img {
+		height: 320px;
+	}
+
+	.cetech-ip-fixo__hero-float {
+		left: 16px;
+		right: 16px;
+		bottom: 16px;
+		min-width: 0;
+	}
+
+	.cetech-ip-fixo__benefits-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.cetech-ip-fixo__about-media-frame img {
+		height: 320px;
+	}
+
+	.cetech-ip-fixo__section {
+		padding: 58px 0;
+	}
+
+	.cetech-ip-fixo__compare-table th,
+	.cetech-ip-fixo__compare-table td {
+		padding: 14px 14px;
+		font-size: 14px;
+	}
+
+	.cetech-ip-fixo__faq-button {
+		padding: 18px 18px;
+	}
+
+	.cetech-ip-fixo__faq-answer-inner {
+		padding: 0 18px 20px;
+	}
+
+	.cetech-ip-fixo__btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.cetech-ip-fixo__cta-action,
+	.cetech-ip-fixo__cta-action .cetech-ip-fixo__btn {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cetech-ip-fixo__btn,
+	.cetech-ip-fixo__card {
+		transition: none;
+	}
+}
