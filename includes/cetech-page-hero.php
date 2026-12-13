@@ -259,6 +259,11 @@ function cetech_page_hero_render() {
 	$btn_text    = get_post_meta( $page_id, '_cetech_page_hero_btn_text', true );
 	$btn_link    = get_post_meta( $page_id, '_cetech_page_hero_btn_link', true );
 	$bg_image_id = absint( get_post_meta( $page_id, '_cetech_page_hero_bg_image', true ) );
+
+	if ( ! $bg_image_id ) {
+		$bg_image_id = absint( get_post_thumbnail_id( $page_id ) );
+	}
+
 	$bg_image_url = '';
 
 	if ( $bg_image_id ) {
@@ -282,7 +287,6 @@ function cetech_page_hero_render() {
 		<div class="cetech-page-hero__inner">
 			<div class="cetech-page-hero__content">
 				<p class="cetech-page-hero__eyebrow">
-					<span class="cetech-page-hero__eyebrow-line" aria-hidden="true"></span>
 					<span class="cetech-page-hero__eyebrow-text">CeTech Internet</span>
 				</p>
 				<h1 class="cetech-page-hero__title"><?php echo esc_html( $title ); ?></h1>
@@ -313,6 +317,10 @@ function cetech_page_hero_preload_bg() {
 
 	$page_id     = get_queried_object_id();
 	$bg_image_id = absint( get_post_meta( $page_id, '_cetech_page_hero_bg_image', true ) );
+
+	if ( ! $bg_image_id ) {
+		$bg_image_id = absint( get_post_thumbnail_id( $page_id ) );
+	}
 
 	if ( ! $bg_image_id ) {
 		return;

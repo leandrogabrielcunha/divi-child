@@ -128,13 +128,6 @@ body.single-post #sidebar {
 	color: rgba(255, 255, 255, 0.82);
 }
 
-.cetech-page-hero__eyebrow-line {
-	width: 34px;
-	height: 2px;
-	border-radius: 2px;
-	background: linear-gradient(90deg, #00C9A0 0%, #2a6bff 100%);
-	flex: 0 0 auto;
-}
 
 .cetech-page-hero__title {
 	margin: 0;
